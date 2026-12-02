@@ -153,7 +153,7 @@
   "d"   #'display-time-mode
   "e"   #'evil-emacs-cursor-model-mode
   "f"   #'mixed-pitch-mode
-  "h"   #'global-hl-line-mode
+  "h"   #'hl-line-mode
   "m"   #'mode-line-invisible-mode
   "o"   #'olivetti-mode
   "p"   #'prettify-symbols-mode
@@ -344,7 +344,7 @@
     "d"   '("Date/time"    . display-time-mode)
     "e"   '("Emacs cursor" . evil-emacs-cursor-model-mode)
     "f"   '("Font pitch"   . mixed-pitch-mode)
-    "h"   '("Hl line"      . global-hl-line-mode)
+    "h"   '("Hl line"      . hl-line-mode)
     "m"   '("Mode line"    . mode-line-invisible-mode)
     "o"   '("Olivetti"     . olivetti-mode)
     "p"   '("Prettify"     . prettify-symbols-mode)
@@ -377,7 +377,7 @@
     "SPC" '("M-x"          . counsel-M-x)
     "TAB" '("Select tab"   . tab-bar-select-tab-by-name)
     "0"   '("Close win"    . delete-window)
-    "1"   '("Maximize"     . my-toggle-window-maximize)
+    "1"   '("Max win"      . my-toggle-window-maximize)
     "2"   '("Below"        . split-window-below)
     "3"   '("Right"        . split-window-right)
     "4"   '("Four"         . my-4-windows)
