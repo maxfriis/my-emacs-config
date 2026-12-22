@@ -13,6 +13,8 @@
  inhibit-compacting-font-caches t
  ;; Recalculating frame size is expencive if fonts/modeline change.
  frame-inhibit-implied-resize t
+ ;; Use .el if newer than .elc.
+ load-prefer-newer t
  ;; ----------------------------------------------------------------------------
  ;; Defaults I don't want to see.
  inhibit-startup-message t
@@ -22,7 +24,7 @@
  '((fullscreen       . maximized)
    (foreground-color . "#fff")
    (background-color . "#000")
-   (cursor-color     . "#0f0")))
+   (cursor-color     . "#fff")))
 
 ;; ============================================================================
 ;;; Default modes

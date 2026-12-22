@@ -9,14 +9,14 @@
   (if (find-font (font-spec :name "Liberation Mono 16"))
       (set-face-font 'default "Liberation Mono 16")
     (message "The monospace font is set to %s" (font-get-system-font)))
-  (when (find-font (font-spec :name "Verdana 32"))
-    (set-face-font 'variable-pitch "Verdana 32")))
+  (when (find-font (font-spec :name "Roboto 32"))
+    (set-face-font 'variable-pitch "Roboto 32")))
 ;; ----------------------------------------------------------------------------
 ;; Color themes.
 (add-to-list 'custom-theme-load-path (locate-user-emacs-file "themes/"))
 (when (file-newer-than-file-p
        (locate-user-emacs-file "themes/8color-ansi-light-theme.el")
-       (locate-user-emacs-file "themes/8color-ansi-light-theme.el"))
+       (locate-user-emacs-file "themes/8color-ansi-light-theme.elc"))
   (byte-compile-file (locate-user-emacs-file "themes/8color-ansi-light-theme.el")))
 (when (file-newer-than-file-p
        (locate-user-emacs-file "themes/8color-ansi-theme.el")
@@ -27,41 +27,16 @@
        (locate-user-emacs-file "themes/8color-beige-theme.elc"))
   (byte-compile-file (locate-user-emacs-file "themes/8color-beige-theme.el")))
 (when (file-newer-than-file-p
+       (locate-user-emacs-file "themes/8color-purple-theme.el")
+       (locate-user-emacs-file "themes/8color-purple-theme.elc"))
+  (byte-compile-file (locate-user-emacs-file "themes/8color-purple-theme.el")))
+(when (file-newer-than-file-p
        (locate-user-emacs-file "themes/8color-brown-theme.el")
        (locate-user-emacs-file "themes/8color-brown-theme.elc"))
   (byte-compile-file (locate-user-emacs-file "themes/8color-brown-theme.el")))
 (cond ((= (user-uid) 0)    (load-theme '8color-ansi t))
       ((display-graphic-p) (load-theme '8color-brown t))
       (t                   (load-theme 'modus-vivendi-tritanopia t)))
-;; ----------------------------------------------------------------------------
-;; Additional coloring.
-(font-lock-add-keywords
- 'emacs-lisp-mode
- '(;; Functions closely related to strings (cyan).
-   ("(\\(concat\\)[\s\n]"                     . (1 'font-lock-string-face))
-   ("(\\(format\\)[\s\n]"                     . (1 'font-lock-string-face))
-   ("(\\(propertize\\)[\s\n]"                 . (1 'font-lock-string-face))
-   ;; Other functions not colored by default (yellow).
-   ("(\\(cons\\|list\\|load\\)[\s\n]"        . (1 'font-lock-keyword-face))
-   ("(\\(\\(add-\\|set-\\)[^\s]+\\)[\s\n]"   . (1 'font-lock-keyword-face))
-   ("(\\(a?\\(cos\\|sin\\|tan\\)\\)[\s\n]"   . (1 'font-lock-keyword-face))
-   ("(\\(sqrt\\|expt?\\|log\\)[\s\n]"        . (1 'font-lock-keyword-face))
-   ("(\\(1?[+-]\\|[*/]\\)[\s\n]"             . (1 'font-lock-keyword-face))
-   ;; Boolean logic functions (green).
-   ("(\\(not\\|and\\|x?or\\)[\s\n]"    . (1 'font-lock-function-call-face))
-   ("(\\(eq\\(\\(ua\\)?l\\)?\\)[\s\n]" . (1 'font-lock-function-call-face))
-   ("(\\(mem\\(ber\\|ql?\\)\\)[\s\n]"  . (1 'font-lock-function-call-face))
-   ("(\\([^\s]*[<>=]\\)[\s\n]"         . (1 'font-lock-function-call-face))
-   ("(\\([^\s]+-p\\)[\s\n)]"           . (1 'font-lock-function-call-face))
-   ("(\\([be]o[bl]p\\))"               . (1 'font-lock-function-call-face))
-   ;; Prefix for constants and function arguments (magenta).
-   ("\\(float-\\(e\\|pi\\)\\)[\s\n)]"       . (1 'font-lock-constant-face))
-   ("\\(#'\\)"                               . (1 'font-lock-builtin-face))
-   ;; Booleans and number/float/fraction/date/time (red).
-   ("(\\(lambda\\)\s"                         . (1 'font-lock-number-face))
-   ("\\(\\([(\s]+\\(nil\\|t\\)\\)+\\)[\s\n)]" . (1 'font-lock-number-face))
-   ("\\(\\(\\([(\s]\\|^\\)[0-9]*[/:-]?[0-9]*[.:-]?[0-9]+\\)+\\)[\s\n)/.:-]"
-    . (1 'font-lock-number-face))))
 ;; ----------------------------------------------------------------------------
 ;; Two basic size faces.
 (defface shrink '((t :height .8))
@@ -72,6 +47,36 @@ This does the opposite of the `grow' face."
   "Basic grow face.  Size: 5/4=1.25.
 This does the opposite of the `shrink' face."
   :group 'basic-faces)
+;; ----------------------------------------------------------------------------
+;; Additional coloring in elisp code.
+(font-lock-add-keywords
+ 'emacs-lisp-mode
+ '(;; Functions closely related to strings (cyan).
+   ("(\\(concat\\)[\s\n]"                         . (1 'font-lock-string-face))
+   ("(\\(format\\)[\s\n]"                         . (1 'font-lock-string-face))
+   ("(\\(propertize\\)[\s\n]"                     . (1 'font-lock-string-face))
+   ;; Functions not colored by default (yellow).
+   ("(\\(1?[+-]\\|[*/]\\)[\s\n]"                 . (1 'font-lock-keyword-face))
+   ("(\\(a?\\(cos\\|sin\\|tan\\)\\)[\s\n]"       . (1 'font-lock-keyword-face))
+   ("(\\(sqrt\\|expt?\\|log\\)[\s\n]"            . (1 'font-lock-keyword-face))
+   ("(\\(cons\\|list\\|load\\)[\s\n]"            . (1 'font-lock-keyword-face))
+   ("(\\(\\(add\\|find\\|set\\)-[^\s]+\\)[\s\n]" . (1 'font-lock-keyword-face))
+   ;; Boolean functions (green).
+   ("(\\(not\\|and\\|x?or\\)[\s\n]"        . (1 'font-lock-function-name-face))
+   ("(\\(eq\\(\\(ua\\)?l\\)?\\)[\s\n]"     . (1 'font-lock-function-name-face))
+   ("(\\(mem\\(ber\\|ql?\\)\\)[\s\n]"      . (1 'font-lock-function-name-face))
+   ("(\\([^\s]*[<>=]\\)[\s\n]"             . (1 'font-lock-function-name-face))
+   ("(\\([^\s]+-p\\)[\s\n)]"               . (1 'font-lock-function-name-face))
+   ("(\\([be]o[bl]p\\))"                   . (1 'font-lock-function-name-face))
+   ;; Prefix for function arguments (magenta).
+   ("\\(float-\\(e\\|pi\\)\\)[\s\n)]"           . (1 'font-lock-constant-face))
+   ("(\\(cl-\\)"                                 . (1 'font-lock-builtin-face))
+   ("\\(#'\\)"                                   . (1 'font-lock-builtin-face))
+   ;; Booleans and numbers (red).
+   ("(\\(lambda\\)\s"                             . (1 'font-lock-number-face))
+   ("\\(\\([(\s]+\\(nil\\|t\\)\\)+\\)[\s\n)]"     . (1 'font-lock-number-face))
+   ("\\(\\(\\([(\s]\\|^\\)[0-9]*[/:-]?[0-9]*[.:-]?[0-9]+\\)+\\)[\s\n)/.:-]"
+    . (1 'font-lock-number-face))))
 
 ;; ============================================================================
 ;;; Mode line
@@ -98,8 +103,9 @@ This does the opposite of the `shrink' face."
           'help-echo "evil-mode disabled, mouse-1: Enable"
           'local-map (make-mode-line-mouse-map 'mouse-1 #'evil-mode)
           'mouse-face 'mode-line-highlight 'face 'shrink))
-      ,(unless (display-graphic-p) " ") ; Terminal need space without shrink.
+      ,(if (display-graphic-p) "" " ") ; No `shrink' in terminal.
       mode-line-modified
+      ;; Personal indicator char.
       ,(cond
         ((buffer-narrowed-p)
          (propertize
@@ -109,8 +115,8 @@ This does the opposite of the `shrink' face."
           'mouse-face 'mode-line-highlight))
         ((window-dedicated-p)
          (propertize
-          "\\" ; Escaped.
-          'help-echo "Window dedicated to buffer"
+          "\\" ; Have to be escaped.
+          'help-echo "Window is dedicated to buffer"
           'mouse-face 'mode-line-highlight 'face 'bold))
         ((not (mode-line-window-selected-p))
          (propertize
@@ -120,33 +126,33 @@ This does the opposite of the `shrink' face."
         ;; Minor modes.
         ((not evil-emacs-cursor-model-mode)
          (propertize
-          "-"
+          "×"
           'help-echo "evil-emacs-cursor-model-mode disabled, mouse-1: Enable"
           'local-map (make-mode-line-mouse-map 'mouse-1 #'evil-emacs-cursor-model-mode)
-          'mouse-face 'mode-line-highlight))
-        ((not auto-save-visited-mode)
-         (propertize
-          "*"
-          'help-echo "Auto save disabled, mouse-1: Enable"
-          'local-map (make-mode-line-mouse-map 'mouse-1 #'auto-save-visited-mode)
-          'mouse-face 'mode-line-highlight))
+          'mouse-face 'mode-line-highlight 'face 'bold))
         ((not centered-cursor-mode)
          (propertize
-          "÷"
+          ":"
           'help-echo "centered-cursor-mode disabled, mouse-1: Enable"
           'local-map (make-mode-line-mouse-map 'mouse-1 #'centered-cursor-mode)
-          'mouse-face 'mode-line-highlight))
+          'mouse-face 'mode-line-highlight 'face 'bold))
         ((not golden-ratio-mode)
          (propertize
           "+"
           'help-echo "golden-ratio-mode disabled, mouse-1: Enable"
           'local-map (make-mode-line-mouse-map 'mouse-1 #'golden-ratio-mode)
-          'mouse-face 'mode-line-highlight))
+          'mouse-face 'mode-line-highlight 'face 'bold))
+        ((not auto-save-visited-mode)
+         (propertize
+          "*"
+          'help-echo "Auto save disabled, mouse-1: Enable"
+          'local-map (make-mode-line-mouse-map 'mouse-1 #'auto-save-visited-mode)
+          'mouse-face 'mode-line-highlight 'face 'bold))
         (t
          (propertize
           "|"
-          'help-echo "The default minor modes are active"
-          'local-map (make-mode-line-mouse-map 'mouse-1 #'my-toggle-window-maximize)
+          'help-echo "The default minor modes are active, mouse-1: Toggle highlight line"
+          'local-map (make-mode-line-mouse-map 'mouse-1 #'hl-line-mode)
           'mouse-face 'mode-line-highlight 'face 'bold)))
       " "
       ;; Buffer name.
@@ -172,14 +178,14 @@ This does the opposite of the `shrink' face."
         'mouse-face 'mode-line-highlight)
       ;; Active vs. inactive window.
       ,(if (mode-line-window-selected-p)
-           `("" ; Avoid potential nil as first element in the list.
-             ;; Version control.
-             ,(when vc-mode
-                (propertize ; Replace the built in `propertize' of vc-mode.
-                 (replace-regexp-in-string " Git" "⎇" vc-mode)
-                 'help-echo "Version control, mouse-1: Magit"
-                 'local-map (make-mode-line-mouse-map 'mouse-1 #'magit)
-                 'mouse-face 'mode-line-highlight))
+           `(;; Version control.
+             ,(if vc-mode
+                  (propertize ; Replace the built in `propertize' of vc-mode.
+                   (replace-regexp-in-string " Git" "⎇" vc-mode)
+                   'help-echo "Version control, mouse-1: Magit"
+                   'local-map (make-mode-line-mouse-map 'mouse-1 #'magit)
+                   'mouse-face 'mode-line-highlight)
+                "")
              " "
              ;; Display `global-mode-string' used by e.g. `display-time-mode'.
              mode-line-misc-info
@@ -194,19 +200,18 @@ This does the opposite of the `shrink' face."
              " "
              ;; Vertical position.
              ,(if display-line-numbers-mode
-                  '(-3 "%o")
+                  `(-3 ,(propertize "%o" 'help-echo "Vertical position"))
                 (propertize "%3l" 'help-echo "Line number")))
          `(,(propertize
              " "
              'display `((space :align-to (- (+ right right-fringe right-margin)
                                             ,(if (display-graphic-p) 7 9)))))
            "    " ; `:align-to' is based on the `default' face font size. Why?
-           (-3 "%o")))))))
+           (-3 ,(propertize "%o" 'help-echo "Vertical position"))))))))
 
 ;; ============================================================================
 ;;; Native stuff
 ;; ============================================================================
-;; Variables.
 (setq-default
  indent-tabs-mode nil ; No tab pollution.
  display-line-numbers-width 4
@@ -214,7 +219,7 @@ This does the opposite of the `shrink' face."
 (setq
  tab-width 4
  warning-minimum-level :error
- frame-background-mode 'dark ; For terminals.
+ frame-background-mode 'dark ; Not detected in terminals.
  frame-title-format
  '((:eval
     (if (buffer-file-name)
@@ -229,7 +234,7 @@ This does the opposite of the `shrink' face."
  delete-by-moving-to-trash t
  trash-directory "~/.local/share/Trash/files"
  bookmark-default-file (locate-user-emacs-file ".bookmarks.eld")
- custom-file           (locate-user-emacs-file ".custom.eld")
+ custom-file           (make-temp-file "emacs-custom-" nil ".el")
  recentf-save-file     (locate-user-emacs-file ".recentf.eld")
  savehist-file         (locate-user-emacs-file ".history.eld")
  save-place-file       (locate-user-emacs-file ".places.eld")
@@ -322,13 +327,13 @@ This does the opposite of the `shrink' face."
 (add-hook 'after-save-hook #'vc-refresh-state)        ; Version control.
 (add-hook 'dired-mode-hook #'dired-hide-details-mode) ; Toggle with "(".
 (add-hook 'dired-mode-hook #'dired-omit-mode)         ; Toggle with ")".
-(add-hook 'prog-mode-hook  #'hl-line-mode)
 (add-hook 'prog-mode-hook  #'outline-minor-mode)      ; Cycle with "<backtab>".
+(add-hook 'prog-mode-hook  #'hl-line-mode)
 (add-hook 'text-mode-hook  #'hl-line-mode)
 (add-hook 'text-mode-hook  #'visual-line-mode)        ; Wrap lines at words.
 ;; ----------------------------------------------------------------------------
 ;; Visual line numbers when `outline-cycle-buffer' or `outline-cycle' fold.
-(add-hook 'outline-view-change-hook ; The hook is obsolete. Why?
+(add-hook 'outline-view-change-hook ; This hook is obsolete. Why?
           #'(lambda ()
               (when display-line-numbers
                 (if (or (outline-invisible-p (pos-bol))
@@ -346,7 +351,7 @@ This does the opposite of the `shrink' face."
 ;; ============================================================================
 ;;;; Global minor modes
 ;; ============================================================================
-(auto-save-visited-mode 1) ; Almost edit files rather than buffers.
+(auto-save-visited-mode 1)
 (global-display-line-numbers-mode 1)
 (recentf-mode 1)
 (save-place-mode 1)
@@ -357,10 +362,8 @@ This does the opposite of the `shrink' face."
 ;; ============================================================================
 ;;; Package.el
 ;; ============================================================================
-;; The good old package.el manager rather than a newer alternative.
-;; I trust packages to defer sensibly and don't want to micro manage.
+;; I trust packages defer sensibly rather than micro manage with `use-package'.
 (setq
- load-prefer-newer t ; Use .el if newer than .elc.
  package-install-upgrade-built-in t
  package-archives
  '(("elpa"         . "https://elpa.gnu.org/packages/")
@@ -374,7 +377,7 @@ This does the opposite of the `shrink' face."
    ("melpa"  . 2)
    ("nongnu" . 1)) ; Other archives have priority 0.
  package-selected-packages
- '(undo-tree evil evil-collection evil-nerd-commenter evil-surround evil-numbers evil-emacs-cursor-model-mode evil-org org org-superstar org-appear org-present org-mindmap org-remark denote auctex nerd-icons nerd-icons-dired nerd-icons-ibuffer nerd-icons-completion nerd-icons-corfu corfu cape avy tmr vertico marginalia orderless embark-consult counsel helpful magit diff-hl dired-subtree recursive-narrow expand-region olivetti centered-cursor-mode golden-ratio ace-window transpose-frame mixed-pitch rainbow-delimiters colorful-mode keycast indent-guide flycheck writegood-mode casual-suite auto-package-update backup-each-save package-lint))
+ '(undo-tree evil evil-collection evil-nerd-commenter evil-surround evil-numbers evil-emacs-cursor-model-mode evil-org org org-superstar org-appear org-present org-mindmap org-remark denote auctex nerd-icons nerd-icons-dired nerd-icons-ibuffer nerd-icons-completion nerd-icons-corfu corfu cape avy tmr vertico marginalia orderless embark-consult counsel transient helpful magit diff-hl dired-subtree recursive-narrow expand-region olivetti centered-cursor-mode golden-ratio ace-window transpose-frame mixed-pitch rainbow-delimiters colorful-mode keycast indent-guide flycheck writegood-mode casual-suite auto-package-update backup-each-save package-lint))
 (package-initialize)
 (unless package-archive-contents (package-refresh-contents nil))
 (package-install-selected-packages t)
@@ -392,6 +395,7 @@ This does the opposite of the `shrink' face."
 (require 'dired-subtree)
 ;; ----------------------------------------------------------------------------
 ;; Magit.
+(require 'transient)
 (require 'magit)
 (with-eval-after-load 'evil
   (add-hook 'git-commit-mode-hook #'evil-insert-state)
@@ -435,7 +439,8 @@ This does the opposite of the `shrink' face."
 (require 'orderless)
 (setq
  completion-category-overrides '((file (styles . (basic substring))))
- completion-styles '(orderless))
+ completion-styles '(orderless)
+ orderless-matching-styles '(orderless-literal orderless-regexp orderless-prefixes))
 (require 'embark)
 ;; ----------------------------------------------------------------------------
 ;; Completion.
@@ -451,8 +456,8 @@ This does the opposite of the `shrink' face."
 (corfu-history-mode 1)
 (require 'cape)
 (add-hook 'completion-at-point-functions #'cape-dabbrev)
-(add-hook 'completion-at-point-functions #'cape-file)
 (add-hook 'completion-at-point-functions #'cape-elisp-block)
+(add-hook 'completion-at-point-functions #'cape-file)
 (add-hook 'completion-at-point-functions #'cape-history)
 ;; ----------------------------------------------------------------------------
 ;; Windows.
@@ -462,9 +467,10 @@ This does the opposite of the `shrink' face."
  '("\\`\s?\\*undo-tree.*\\*\\'"
    "\\`\\*Ediff\sControl\sPanel\\*\\'"))
 (golden-ratio-mode 1)
-(require 'centered-cursor-mode)
+(require 'centered-cursor-mode) ; Toggle with `Scroll_Lock'.
 (add-to-list 'ccm-ignored-commands 'mwheel-scroll)
-(global-centered-cursor-mode 1) ; Toggle with `Scroll_Lock'.
+(add-hook 'prog-mode-hook  #'centered-cursor-mode)
+(add-hook 'text-mode-hook  #'centered-cursor-mode)
 (require 'transpose-frame)
 (require 'ace-window)
 (setq aw-display-mode-overlay nil)
@@ -530,25 +536,25 @@ This does the opposite of the `shrink' face."
 ;; ----------------------------------------------------------------------------
 ;; Cursor colors. I combine f and 0 to indicate the evil state.
 (setq
- evil-operator-state-cursor '(box        "#f00")
- evil-normal-state-cursor   '(box        "#0f0")
- evil-motion-state-cursor   '(box        "#00f")
+ evil-emacs-state-cursor    '((bar  . 4) "#fff")
  evil-insert-state-cursor   '((bar  . 4) "#ff0")
- evil-replace-state-cursor  '((hbar . 4) "#f0f")
- evil-visual-state-cursor   '((bar  . 4) "#0ff")
- evil-emacs-state-cursor    '((bar  . 4) "#fff"))
+ evil-motion-state-cursor   '(box        "#0ff")
+ evil-normal-state-cursor   '(box        "#0f0")
+ evil-operator-state-cursor '(box        "#f00")
+ evil-replace-state-cursor  '((hbar . 4) "#00f")
+ evil-visual-state-cursor   '((bar  . 4) "#f0f"))
 ;; ----------------------------------------------------------------------------
 ;; Tags for `evil-mode-line-tag'.
 (setq
- evil-operator-state-tag "🅾"
- evil-normal-state-tag   "🅽"
- evil-motion-state-tag   "🅼"
- evil-visual-char-tag    "🆅"
- evil-visual-line-tag    "🅻"
- evil-visual-block-tag   "🅱"
- evil-replace-state-tag  "🆁"
+ evil-emacs-state-tag    "🅴"
  evil-insert-state-tag   "🅸"
- evil-emacs-state-tag    "🅴")
+ evil-motion-state-tag   "🅼"
+ evil-normal-state-tag   "🅽"
+ evil-operator-state-tag "🅾"
+ evil-replace-state-tag  "🆁"
+ evil-visual-block-tag   "🅱"
+ evil-visual-char-tag    "🆅"
+ evil-visual-line-tag    "🅻")
 (evil-mode 1)
 ;; ============================================================================
 ;;;; Addons
@@ -562,10 +568,10 @@ This does the opposite of the `shrink' face."
 (add-hook 'org-mode-hook #'evil-org-mode)
 (require 'evil-org-agenda)
 (add-hook 'org-agenda-mode-hook #'evil-motion-state)
-(evil-set-initial-state 'org-agenda-mode 'motion)
 (evil-org-agenda-set-keys)
 (with-eval-after-load 'org-agenda
   (evil-collection-org-agenda-setup))
+(evil-set-initial-state 'org-agenda-mode 'motion)
 (require 'evil-nerd-commenter)
 (require 'evil-numbers)
 (require 'evil-surround)
@@ -585,7 +591,7 @@ This does the opposite of the `shrink' face."
 ;;;; Hooks to suspend `hl-line-mode'
 ;; ============================================================================
 ;; Suspend the `hl-line' as an alert and to use the background color for the
-;; `region' in visual state. Use absolute line numbers in "input" states.
+;; `region' in visual state.
 (dolist (hook '(evil-operator-state-entry-hook
                 evil-visual-state-entry-hook))
   (add-hook hook #'(lambda () (hl-line-mode 0))))
@@ -593,7 +599,9 @@ This does the opposite of the `shrink' face."
                 evil-visual-state-exit-hook))
   (add-hook hook #'hl-line-mode))
 ;; ----------------------------------------------------------------------------
-;; "Input" states.
+;;  Use absolute line numbers in "input" states.
+(defvar hl-line-mode-store nil
+  "Store if `hl-line-mode' is on when entering an \"input\" state.")
 (dolist (hook '(evil-emacs-state-entry-hook
                 evil-insert-state-entry-hook
                 evil-replace-state-entry-hook))
@@ -601,6 +609,7 @@ This does the opposite of the `shrink' face."
             #'(lambda ()
                 (when display-line-numbers
                   (setq display-line-numbers t)) ; No j/k navigation.
+                (setq hl-line-mode-store hl-line-mode)
                 (hl-line-mode 0))))
 (dolist (hook '(evil-emacs-state-exit-hook
                 evil-insert-state-exit-hook
@@ -609,7 +618,7 @@ This does the opposite of the `shrink' face."
             #'(lambda ()
                 (when display-line-numbers
                   (setq display-line-numbers 'relative))
-                (hl-line-mode 1)
+                (when hl-line-mode-store (hl-line-mode 1))
                 (whitespace-cleanup))))
 ;; ----------------------------------------------------------------------------
 ;; `whitespace-cleanup'.
@@ -622,10 +631,11 @@ This does the opposite of the `shrink' face."
 ;;; Org.el
 ;; ============================================================================
 ;; Create `org-agenda' directories.
-(setq org-directory "~/org/") ; Trailing slash.
+(unless (string-match "/\\'" org-directory)
+  (setq org-directory (concat org-directory "/"))) ; Add a trailing slash.
 (defvar org-agenda-directory (concat org-directory "agenda/")
-  "Default `org-agenda' directory.
-\nI include this directory in the `org-agenda-files' list.
+  "Default `org-agenda' directory.\n
+I include this directory in the list `org-agenda-files'.
 All org files in the directory will be scanned by the agenda.")
 (unless (file-exists-p org-directory)
   (make-directory org-directory))
@@ -671,7 +681,7 @@ All org files in the directory will be scanned by the agenda.")
 (setq
  org-default-notes-file (concat org-directory "inbox.org")
  org-ellipsis " … "
- org-todo-keywords ; I use categories and refile rather than more keywords.
+ org-todo-keywords ; I use categories to refile to rather than more keywords.
  '((type     "NEXT(n!/!)" "TODO(t!/!)" "|") ; Active states.
    (type "|" "HOLD(h@/!)" "DONE(d!/!)"))  ; Inactive states.
  org-priority-default ?C
@@ -745,9 +755,7 @@ All org files in the directory will be scanned by the agenda.")
 ;; System to organize tasks and suppress out of date information.
 (setq
  org-agenda-window-setup 'current-window
- org-agenda-files
- `(,org-agenda-directory ; All org files in `org-agenda-directory'.
-   ,(concat org-directory "inbox.org"))
+ org-agenda-files `(,org-agenda-directory ,org-default-notes-file)
  org-archive-location (concat org-directory "archive.org::* Archive")
  org-reverse-note-order t ; Prepend refiles.
  org-refile-targets
@@ -789,18 +797,16 @@ All org files in the directory will be scanned by the agenda.")
       ((org-agenda-overriding-header "")))
      ;; Agenda supress timestamped active state items that are not current.
      (agenda "") ; ((org-agenda-span 'week)))
-     ;; TODOs without a timestamp.
+     ;; TODOs without a timestamp:
      (todo
       "TODO" ; Sort [/] cookies on top. This is typically categories.
-      ;; I would prefer to use `org-agenda-sorting-strategy' but I have not
-      ;; figured out `org-agenda-cmp-user-defined'. This works though.
       ((org-agenda-overriding-header "No timestamp or on HOLD:")
        (org-agenda-skip-function
         '(org-agenda-skip-entry-if
           'notregexp "\\[[0-9]*/[0-9]*\\]"
           'timestamp))))
      (todo
-      "TODO" ; Not all TODOs have or should have a timestamp.
+      "TODO" ; Not all TODOs should have a timestamp.
       ((org-agenda-overriding-header "") ; Share heading (same block).
        (org-agenda-block-separator nil)  ; Don't separate.
        (org-agenda-skip-function
@@ -926,8 +932,7 @@ All org files in the directory will be scanned by the agenda.")
 ;; ============================================================================
 ;;;; Addons
 ;; ============================================================================
-;; Bullets.
-;; ⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳Ⓧ
+;; Bullets. ⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳Ⓧ
 (require 'org-superstar)
 (setq
  org-superstar-headline-bullets-list '(?⓪ ?① ?② ?③ ?ⓧ)
@@ -944,9 +949,9 @@ All org files in the directory will be scanned by the agenda.")
 (add-to-list 'org-modules 'org-habit)
 (add-hook 'org-mode-hook #'org-appear-mode)
 ;; ----------------------------------------------------------------------------
-;; Mindmap.
+;; Mindmap adding to `org-insert-structure-template'.
 (require 'org-mindmap)
-(add-hook 'org-mode-hook #'org-mindmap-mode) ; `org-insert-structure-template'
+(add-hook 'org-mode-hook #'org-mindmap-mode)
 ;; ----------------------------------------------------------------------------
 ;; Present. (work in progress)
 (setq olivetti-body-width .75)
@@ -962,7 +967,7 @@ All org files in the directory will be scanned by the agenda.")
                     (progn
                       (set-face-font 'default "Ubuntu Mono")
                       (unless (one-window-p)
-                        (my-toggle-window-maximize))
+                        (my-max-window))
                       (org-present-read-only)
                       (org-present-big)
                       (org-display-inline-images t)
@@ -980,8 +985,7 @@ All org files in the directory will be scanned by the agenda.")
                   (setq header-line-format nil)
                   (olivetti-mode 0)))))
 ;; ----------------------------------------------------------------------------
-;; A pictogram is often better than a word.
-;; ⧈⧇⊡⧆⊞⊟⧄⧅⊠⟏⟎ ▸▾▴◂ ☑☐☒ ✏✎✐ ×÷
+;; A pictogram is often better than a word. ⧈⧇⊡⧆⊞⊟⧄⧅⊠⟏⟎ ▸▾▴◂ ☑☐☒ ✏✎✐ ×÷
 (add-hook 'org-mode-hook
           #'(lambda ()
               (setq
@@ -1024,8 +1028,8 @@ All org files in the directory will be scanned by the agenda.")
 ;; ============================================================================
 ;; Open agenda files.
 (defun my-find-agenda-file ()
-  "Open my agenda file agenda.org.
-\nThese agenda files are usually opened in buffers by `org-agenda'.
+  "Open my agenda file agenda.org.\n
+These agenda files are usually opened in buffers by `org-agenda'.
 The function will organize the `buffer-list' and focus agenda.org."
   (interactive)
   (find-file (concat org-agenda-directory "note.org"))
@@ -1034,8 +1038,8 @@ The function will organize the `buffer-list' and focus agenda.org."
 ;; ----------------------------------------------------------------------------
 ;; Open init files.
 (defun my-find-init-file ()
-  "Open configuration file init.el.
-\nThe `previous-buffer' will be early-init.el."
+  "Open configuration file init.el.\n
+The `previous-buffer' will be early-init.el."
   (interactive)
   (find-file (locate-user-emacs-file "leadermaps.el"))
   (find-file (locate-user-emacs-file "early-init.el"))
@@ -1043,23 +1047,12 @@ The function will organize the `buffer-list' and focus agenda.org."
 ;; ----------------------------------------------------------------------------
 ;; Open theme files.
 (defun my-find-theme-file ()
-  "Open my theme file 8color-ansi-theme.el.
-\nThe `previous-buffer' will be 8color-brown-theme.el."
+  "Open my theme file 8color-ansi-theme.el.\n
+The `previous-buffer' will be 8color-brown-theme.el."
   (interactive)
   (find-file (locate-user-emacs-file "themes/8color-beige-theme.el"))
   (find-file (locate-user-emacs-file "themes/8color-ansi-theme.el"))
   (find-file (locate-user-emacs-file "themes/8color-brown-theme.el")))
-;; ----------------------------------------------------------------------------
-;; Dired in new tab.
-(defun my-split-dired-tab (directory)
-  "Split dired in a new tab with the home directory in the right window.
-\nPrompt for DIRECTORY in left window."
-  (interactive "DDirectory: ")
-  (dired-other-tab directory)
-  (split-window-right)
-  (find-file "~/")
-  (ace-swap-window)
-  (aw-flip-window))
 ;; ----------------------------------------------------------------------------
 ;; Capture idea.
 (defun my-org-capture-idea ()
@@ -1077,12 +1070,23 @@ The function will organize the `buffer-list' and focus agenda.org."
   (interactive)
   (org-agenda nil "c")
   (unless (eq (char-after) ?\s) (org-agenda-goto-today))
-  (when (evil-normal-state-p) (evil-motion-state)))
+  (unless (evil-motion-state-p) (evil-motion-state)))
+;; ----------------------------------------------------------------------------
+;; Dired in new tab.
+(defun my-split-dired-tab (directory)
+  "Split dired in a new tab with the home directory in the right window.\n
+Prompt for DIRECTORY in the left window."
+  (interactive "DDirectory: ")
+  (dired-other-tab directory)
+  (split-window-right)
+  (find-file "~/")
+  (ace-swap-window)
+  (aw-flip-window))
 ;; ----------------------------------------------------------------------------
 ;; Ace window swap.
 (defun my-ace-swap-window ()
-  "Swap two window contents (prompt if 3+).  Keep focus on the current window.
-\nThe normal `ace-swap-window' swap two windows, but stays with the current buffer
+  "Swap two window contents (prompt if 3+).  Keep focus on the current window.\n
+The normal `ace-swap-window' swap two windows, but stays with the current buffer
 and focus the window you swapped to."
   (interactive)
   (ace-swap-window)
@@ -1091,9 +1095,9 @@ and focus the window you swapped to."
 ;; ----------------------------------------------------------------------------
 ;; Four window setup.
 (defun my-4-windows ()
-  "Four windows, three on the right and the left focused.
-\nThis nice window setup is surprisingly hard to create without this function.
-\nThe content of window 1 will be unchanged.  By default the day-agenda goes in
+  "Four windows, three on the right and the left focused.\n
+This nice window setup is surprisingly complex to create without this function.\n
+The content of window 1 will be unchanged.  By default the day-agenda goes in
 window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
   (interactive)
   (delete-other-windows)
@@ -1118,32 +1122,32 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
   (message "Four window setup"))
 ;; ----------------------------------------------------------------------------
 ;; Toggle maximized window.
-(defvar my-toggle-window-maximize nil
+(defvar my-max-window nil
   "Track window configuration, when it's suspended.")
-(defun my-toggle-window-maximize ()
+(defun my-max-window ()
   "Toggle one maximized window and the window configuration from last maximize."
   (interactive)
   (if (one-window-p)
-      (when my-toggle-window-maximize
-        (set-window-configuration my-toggle-window-maximize)
+      (when my-max-window
+        (set-window-configuration my-max-window)
         (message "Window configuration restored"))
-    (setq my-toggle-window-maximize (current-window-configuration))
+    (setq my-max-window (current-window-configuration))
     (delete-other-windows)
     (message "Window maximized")))
 ;; ----------------------------------------------------------------------------
 ;; Toggle my faces.
 (defun my-toggle-themes (&optional arg)
-  "Cycle between brown, ansi and modus faces respectively.
-\nA number prefix ARG will load a specific theme.
-`universal-argument' will initiate a dialog."
+  "Cycle between brown, ansi and modus faces respectively.\n
+A number prefix ARG will load a specific theme.  `universal-argument' will
+initiate a `counsel-load-theme' dialog."
   (interactive "P")
   (setq arg (or arg 0)) ; nil => 0.
   (let ((theme (car custom-enabled-themes)))
-    (mapc #'disable-theme custom-enabled-themes)
+    (when (numberp arg) (mapc #'disable-theme custom-enabled-themes))
     (cond ((not (numberp arg)) (counsel-load-theme)) ; `universal-argument'.
           ((> arg 5)) ; Default emacs theme.
-          ((= arg 5)                (load-theme '8color-ansi-light t))
-          ((= arg 4)                (load-theme '8color-beige t))
+          ((= arg 5)                (load-theme '8color-beige t))
+          ((= arg 4)                (load-theme '8color-purple t))
           ((= arg 3)                (load-theme 'modus-vivendi-tritanopia t))
           ((= arg 2)                (load-theme '8color-ansi t))
           ((= arg 1)                (load-theme '8color-brown t))
@@ -1154,8 +1158,8 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
 ;; ----------------------------------------------------------------------------
 ;; Magit stage and commit.
 (defun my-git-stage-all-and-commit (message)
-  "Stage and commit everything with a commit MESSAGE.
-\nWill respect what is configured to be ignored."
+  "Stage and commit everything with a commit MESSAGE.\n
+Will respect what is configured to be ignored."
   (interactive "sCommit Message: ")
   (save-some-buffers t)
   (call-process-shell-command (format "git commit -a -m \"%s\"" message))
@@ -1163,8 +1167,8 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
 ;; ----------------------------------------------------------------------------
 ;; Save and quit.
 (defun my-save-all-kill-emacs-no-prompt ()
-  "Save all and quit without a prompt.
-\nUse something like `backup-each-save' to make this less risky."
+  "Save all and quit without a prompt.\n
+Use something like `backup-each-save' to make this less risky."
   (interactive)
   (save-some-buffers t)
   (when (file-newer-than-file-p (locate-user-emacs-file "early-init.el")
@@ -1183,12 +1187,12 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
 ;; ============================================================================
 (bind-keys
  :map global-map
- ("C-g"       . evil-normal-state)
- ("<escape>"  . keyboard-escape-quit)
+ ("C-g"       . evil-change-to-initial-state)
  ("<Scroll_Lock>" . centered-cursor-mode)
- ("M-p"       . consult-yank-pop) ; `kill-ring' dialog paste.
+ ("<escape>"  . keyboard-escape-quit)
  ("C-,"       . embark-act)
  ("M-,"       . embark-dwim)
+ ("M-p"       . consult-yank-pop) ; `kill-ring' dialog.
  :map evil-operator-state-map
  ;; Bad things happen if I hit "å" in operator state without this.
  ("å"         . keyboard-escape-quit) ; Danish keyboard.
@@ -1200,17 +1204,17 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
  :map evil-normal-state-map
  ("SPC"       . nil) ; Don't override `evil-motion-state-map'.
  ("S"         . nil)
- ("m"         . nil)
- ("s"         . nil)
  ("g+"        . evil-numbers/inc-at-pt)
  ("g-"        . evil-numbers/dec-at-pt)
+ ("m"         . nil)
+ ("s"         . nil)
  :map evil-motion-state-map
- ("½"         . mode-line-other-buffer) ; Toggle the last two buffers.
+ ("'"         . evil-avy-goto-char-2)
+ ("¤"         . evil-goto-mark-line) ; I use "'" to jump with `avy'.
  ("§"         . negative-argument)
- ("¤"         . evil-goto-mark-line)
  ("¨"         . tab-bar-new-tab)
  ("´"         . evil-set-marker) ; "m" is `backward-paragraph'.
- ("'"         . evil-avy-goto-char-2)
+ ("½"         . mode-line-other-buffer) ; Toggle the last two buffers.
  ("<backtab>" . outline-cycle-buffer)
  ("<down>"    . evil-next-visual-line)     ; <up>/<down> wrapped lines.
  ("<up>"      . evil-previous-visual-line) ; j/k respect line atoms.
@@ -1229,7 +1233,7 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
  ("gc"        . evilnc-comment-operator)
  ("gv"        . er/expand-region)
  ("m"         . backward-paragraph)  ; Below "k". "´" is `evil-set-marker'.
- ("n"         . forward-paragraph)   ; Below "j".
+ ("n"         . forward-paragraph)   ; Below "j". I prefer `isearch'.
  ("s"         . isearch-forward)     ; "C-s" to repeat.
  ("Å"         . my-org-capture-idea)
  ("Æ"         . evil-scroll-up)      ; "C-u" is `universal-argument'.
@@ -1291,19 +1295,20 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
   (kbd "<S-right>") #'org-agenda-later
   (kbd "SPC") nil)
 (evil-define-key 'normal org-agenda-mode-map
-  "A"  nil
+  "A"  #'org-agenda-archive-default
   "N"  nil
-  "R"  nil
+  "R"  #'org-agenda-refile
   "T"  nil
-  "a"  nil
+  "a"  #'org-agenda-append-agenda
   "gy" nil
   "m"  nil
   "n"  nil
+  "r"  #'org-agenda-redo
   "s"  nil
   "t"  nil
   (kbd "<S-left>")  nil
   (kbd "<S-right>") nil
-  (kbd "SPC") nil) ; I need my spc menu.
+  (kbd "SPC") nil) ; Leader key.
 (evil-define-key 'normal tmr-tabulated-mode-map
   "*"  #'tmr-with-details
   "+"  #'tmr
@@ -1318,7 +1323,7 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
   "t"  #'tmr
   "x"  #'tmr-remove)
 (evil-define-key 'normal dired-mode-map
-  ")"  #'dired-omit-mode ; "(" toggle `dired-hide-details-mode'.
+  ")"  #'dired-omit-mode ; "(" is toggle `dired-hide-details-mode'.
   "h"  #'dired-up-directory
   "l"  #'dired-find-file
   (kbd "SPC") nil)
@@ -1341,6 +1346,12 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
 ;; ============================================================================
 ;;; Leader key
 ;; ============================================================================
+;; Defining keymaps.
+(when (file-newer-than-file-p (locate-user-emacs-file "leadermaps.el")
+                              (locate-user-emacs-file "leadermaps.elc"))
+  (byte-compile-file (locate-user-emacs-file "leadermaps.el")))
+(load (locate-user-emacs-file "leadermaps") nil t)
+;; ----------------------------------------------------------------------------
 ;; `which-key'.
 (unless (version< emacs-version "30.1")
   (which-key-mode 1)
@@ -1350,13 +1361,7 @@ window 2, Messages in window 3 and window 1's `previous-buffer' in window 4."
    which-key-idle-delay 3.0)
   (which-key-setup-minibuffer))
 ;; ----------------------------------------------------------------------------
-;; Defining keymaps.
-(when (file-newer-than-file-p (locate-user-emacs-file "leadermaps.el")
-                              (locate-user-emacs-file "leadermaps.elc"))
-  (byte-compile-file (locate-user-emacs-file "leadermaps.el")))
-(load (locate-user-emacs-file "leadermaps") nil t)
-;; ----------------------------------------------------------------------------
-;; Leader key is <SPC> with <f9> as backup.
+;; Leader key is "SPC" with "<f9>" as backup.
 (keymap-set evil-motion-state-map "SPC"  my-root-spc-map)
 (keymap-set global-map            "<f9>" my-root-spc-map)
 ;; ----------------------------------------------------------------------------

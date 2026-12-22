@@ -44,7 +44,6 @@
   "f"   #'counsel-find-file
   "g"   #'consult-ripgrep
   "i"   #'my-find-init-file
-  "p"   #'find-file-at-point
   "r"   #'recentf-open-files
   "s"   #'basic-save-buffer
   "t"   #'my-find-theme-file
@@ -83,7 +82,6 @@
   "P"   #'org-present
   "R"   #'org-refile
   "S"   #'org-sort
-  "T"   #'org-insert-structure-template
   "a"   #'org-agenda
   "b"   #'org-insert-structure-template
   "c"   #'org-capture
@@ -189,7 +187,7 @@
   "SPC" #'counsel-M-x
   "TAB" #'tab-bar-select-tab-by-name
   "0"   #'delete-window
-  "1"   #'my-toggle-window-maximize
+  "1"   #'my-max-window
   "2"   #'split-window-below
   "3"   #'split-window-right
   "4"   #'my-4-windows
@@ -247,7 +245,6 @@
     "f"   '("Find"         . counsel-find-file)
     "g"   '("Grep"         . consult-ripgrep)
     "i"   '("Init"         . my-find-init-file)
-    "p"   '("At point"     . find-file-at-point)
     "r"   '("Recent"       . recentf-open-files)
     "s"   '("Save"         . basic-save-buffer)
     "t"   '("My themes"    . my-find-theme-file)
@@ -282,7 +279,6 @@
     "P"   '("Present"      . org-present)
     "R"   '("Refile"       . org-refile)
     "S"   '("Sort"         . org-sort)
-    "T"   '("Template"     . org-insert-structure-template)
     "a"   '("Agenda"       . org-agenda)
     "b"   '("Block"        . org-insert-structure-template)
     "c"   '("Capture"      . org-capture)
@@ -377,7 +373,7 @@
     "SPC" '("M-x"          . counsel-M-x)
     "TAB" '("Select tab"   . tab-bar-select-tab-by-name)
     "0"   '("Close win"    . delete-window)
-    "1"   '("Max win"      . my-toggle-window-maximize)
+    "1"   '("Max win"      . my-max-window)
     "2"   '("Below"        . split-window-below)
     "3"   '("Right"        . split-window-right)
     "4"   '("Four"         . my-4-windows)
