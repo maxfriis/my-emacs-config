@@ -7,11 +7,11 @@
 ;; Unspecified faces are handled by the dark part of the vanilla theme.
 ;; ----------------------------------------------------------------------------
 (deftheme 8color-brown
-  "8 #??? colors: combining f(15), 7 and 3 plus some dusty brownish colors.
-\n| #210 | background      | #dcb | default text    |
-| #f73 | warning/heading | #f37 | error/todo      |
-| #432 | shadow/hl-line  | #7f3 | success/done    |
-| #3f7 | other/timestamp | #37f | comment/tag     |"
+  "8 #??? colors: combining f(15), 7 and 3 plus some dusty brownish colors.\n
+| #210 | background      | #dcb | default text    |
+| #f37 | error/todo      | #f73 | warning/heading |
+| #432 | shadow/region   | #7f3 | success/done    |
+| #37f | comment/tag     | #3f7 | builtin/link    |"
   :background-mode 'dark
   :kind 'color-scheme
   :family '8color)
@@ -24,7 +24,7 @@
    `(default
      ((,class (:foreground "#dcb" :background "#210"))))
    `(error
-     ((,class (:foreground "#f37" :underline (:style wave :color "#f73")))))
+     ((,class (:background "#f37"))))
    `(warning
      ((,class (:foreground "#f73"))))
    `(success
@@ -41,9 +41,9 @@
      ((,class (:foreground "#3f7"))))
    `(font-lock-constant-face
      ((,class (:foreground "#3f7"))))
-   `(font-lock-function-name-face
-     ((,class (:foreground "#7f3"))))
    `(font-lock-variable-name-face
+     ((,class (:foreground "#3f7"))))
+   `(font-lock-function-name-face
      ((,class (:foreground "#7f3"))))
    `(font-lock-keyword-face
      ((,class (:foreground "#f73"))))
@@ -57,11 +57,11 @@
      ((,class (:foreground "#432"))))
    `(scroll-bar
      ((,class (:foreground "#432"))))
-   `(region
-     ((,class (:background "#432"))))
    `(shadow
      ((,class (:foreground "#432"))))
    `(match
+     ((,class (:background "#432"))))
+   `(region
      ((,class (:background "#432"))))
    `(highlight
      ((,class (:background "#432"))))
@@ -73,16 +73,27 @@
      ((,class (:foreground "#210" :background "#f73"))))
    `(fringe
      ((,class (:foreground "#432" :background "#210"))))
+   `(bookmark-face
+     ((,class (:foreground "#432"))))
    `(line-number
      ((,class (:foreground "#432" :background "#210" :height .8))))
    `(line-number-current-line
-     ((,class (:inherit 'line-number :foreground "#210" :background "#432" :weight bold))))
+     ((,class (:foreground "#210" :background "#432" :weight bold :height .8))))
    `(mode-line
      ((,class (:foreground "#210" :background "#432" :box nil :height .8))))
    `(mode-line-inactive
      ((,class (:foreground "#432" :background "#210" :box nil :overline t :height .8))))
    `(mode-line-highlight
      ((,class (:box (:line-width 1 :color "#37f" :style released-button)))))
+   `(tab-bar
+     ((,class (:foreground "#432" :background "#210" :weight bold :box nil :height .8))))
+   `(tab-bar-tab
+     ((,class (:foreground "#210" :background "#432" :box t))))
+   `(tab-bar-tab-inactive
+     ((,class (:foreground "#432" :background "#210" :box nil))))
+   (unless (version<= emacs-version "31.0")
+     `(tab-bar-tab-highlight
+       ((,class (:box (:line-width 1 :color "#37f" :style released-button))))))
 
    ;; ============================================================================
 ;;; Org
@@ -121,20 +132,14 @@
      ((,class (:foreground "#37f" :background "#210" :box nil :height .8))))
    `(org-tag
      ((,class (:foreground "#37f" :weight normal))))
-   `(org-code
-     ((,class (:foreground "#3f7"))))
-   `(org-verbatim
-     ((,class (:foreground "#3f7" :box (:line-width 1 :color "#37f" :style released-button)))))
    `(org-table
      ((,class (:foreground "#37f" :height .8))))
    `(org-formula
      ((,class (:foreground "#37f" :height .8))))
-   `(org-block
-     ((,class (:foreground "#dcb"))))
-   `(org-block-begin-line
-     ((,class (:foreground "#3f7" :height .8))))
-   `(org-block-end-line
+   `(org-code
      ((,class (:foreground "#3f7"))))
+   `(org-verbatim
+     ((,class (:foreground "#3f7" :box (:line-width 1 :color "#37f" :style released-button)))))
    `(org-drawer
      ((,class (:foreground "#3f7" :height .8))))
    `(org-priority
@@ -145,6 +150,12 @@
      ((,class (:foreground "#3f7" :underline nil :height .8))))
    `(org-link
      ((,class (:foreground "#3f7"))))
+   `(org-block-begin-line
+     ((,class (:foreground "#3f7" :height .8))))
+   `(org-block-end-line
+     ((,class (:foreground "#3f7"))))
+   `(org-block
+     ((,class (:foreground "#dcb"))))
    ;; ----------------------------------------------------------------------------
    ;; Bullets.
    `(org-superstar-leading
@@ -188,51 +199,39 @@
    `(org-imminent-deadline
      ((,class (:foreground "#f73" :weight normal))))
    `(org-scheduled
-     ((,class (:foreground "#7f3"))))
+     ((,class (:foreground "#dcb"))))
    `(org-scheduled-today
      ((,class (:foreground "#7f3"))))
    `(org-scheduled-previously
      ((,class (:foreground "#f73"))))
    ;; ----------------------------------------------------------------------------
    ;; Habit.
-   `(org-habit-alert-face
-     ((,class (:foreground "#37f" :background "#f73" :weight bold))))
-   `(org-habit-alert-future-face
-     ((,class (:background "#f73"))))
-   `(org-habit-overdue-face
-     ((,class (:foreground "#37f" :background "#f37" :weight bold))))
-   `(org-habit-overdue-future-face
-     ((,class (:background "#3f7"))))
-   `(org-habit-ready-face
-     ((,class (:foreground "#37f" :background "#7f3" :weight bold))))
-   `(org-habit-ready-future-face
-     ((,class (:background "#7f3"))))
    `(org-habit-clear-face
      ((,class (:foreground "#37f" :background "#432" :weight bold))))
    `(org-habit-clear-future-face
      ((,class (:background "#432"))))
+   `(org-habit-overdue-face
+     ((,class (:foreground "#37f" :background "#f37" :weight bold))))
+   `(org-habit-overdue-future-face
+     ((,class (:background "#3f7"))))
+   `(org-habit-alert-face
+     ((,class (:foreground "#37f" :background "#f73" :weight bold))))
+   `(org-habit-alert-future-face
+     ((,class (:background "#f73"))))
+   `(org-habit-ready-face
+     ((,class (:foreground "#37f" :background "#7f3" :weight bold))))
+   `(org-habit-ready-future-face
+     ((,class (:background "#7f3"))))
 
    ;; ============================================================================
 ;;; Misc. other packages
    ;; ============================================================================
    `(help-key-binding
      ((,class (:foreground "#dcb" :background "#432" :weight bold))))
-   `(show-paren-match
-     ((,class (:foreground "#dcb" :background "#432" :weight bold))))
    `(keycast-key
      ((,class (:foreground "#210" :background "#432" :box t :height .8))))
    `(dired-ignored
      ((,class (:foreground "#37f"))))
-   `(dired-subtree-depth-1-face
-     ((,class (:background "#432"))))
-   `(dired-subtree-depth-2-face
-     ((,class (:background "#210"))))
-   `(dired-subtree-depth-3-face
-     ((,class (:background "#432"))))
-   `(dired-subtree-depth-4-face
-     ((,class (:background "#210"))))
-   `(dired-subtree-depth-5-face
-     ((,class (:background "#432"))))
    `(aw-leading-char-face
      ((,class (:foreground "#f73" :height 1.0))))
    `(ivy-current-match ; `counsel' use this face.
@@ -251,6 +250,8 @@
      ((,class (:underline (:style wave :color "#f73")))))
    `(flyspell-incorrect
      ((,class (:underline (:style wave :color "#f37")))))
+   `(show-paren-match
+     ((,class (:foreground "#dcb" :background "#432" :weight bold))))
    `(rainbow-delimiters-base-error-face
      ((,class (:foreground "#dcb" :background "#f37" :weight bold))))
    `(rainbow-delimiters-depth-1-face
@@ -259,15 +260,6 @@
      ((,class (:foreground "#f73"))))
    `(rainbow-delimiters-depth-3-face
      ((,class (:foreground "#3f7"))))
-   `(tab-bar
-     ((,class (:foreground "#432" :background "#210" :weight bold :box nil :height .8))))
-   `(tab-bar-tab
-     ((,class (:foreground "#210" :background "#432" :box t))))
-   `(tab-bar-tab-inactive
-     ((,class (:foreground "#432" :background "#210" :box nil))))
-   (unless (version<= emacs-version "31.0")
-     `(tab-bar-tab-highlight
-       ((,class (:foreground "#210" :background "#432" :box (:line-width 1 :color "#37f" :style released-button))))))
    `(tab-line
      ((,class (:foreground "#432" :background "#210" :overline t :box nil))))
    `(tab-line-tab ;; active tab in another frame
