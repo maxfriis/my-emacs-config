@@ -80,6 +80,8 @@ These are all normal-state keybindings:
 | =p=       | =P= |                   | (evil-paste-before) |
 | =P=       | =p= | =jp= or =lp=      | (evil-paste-after)  |
 
+** Motions
+
 Besides these operations the mode manipulate motions so the cursor between characters model will work.
 E.g. =E= should bring you to the end of a word rather than between the last two characters of a word.
 These manipulations all work seamlessly and should feel natural.
@@ -87,8 +89,9 @@ These manipulations all work seamlessly and should feel natural.
 * The line nugget idea
 
 One idea of the mode is to reduce the use of layers and bindings.
-When operations change as described above, you might start to adopt a new philosophy.
+When operations change as described above, you might start to adopt a philosophy.
 The idea is to work with motions among line nuggets.
+No lower case binding can affect other lines than the current one.
 
 With this mode /operations/ focus on the current line and you can replace all layers with motions.
 If you want to open the next line you can use =jo= or =a<RET>= which are both two keystrokes, but so are =<shift>o=.
@@ -105,7 +108,7 @@ Compared to Vim the efficiency is roughly the same with this mode.
 If you need to work with the next line you will need weakly more keystrokes.
 When dealing with the current line nugget you might need fewer.
 
-A few keystroke combinations like Vim's =wa= are unavailable but is this something you need prioritized with an easy binding?
+A few keystroke combinations like Vim's =wa= or =ei= are less convenient but is this something you need prioritized with an easy binding?
 In most situations you will probably solve whatever you want to do, with roughly the same number of keystrokes.
 
 Using a layer increase complexity because it does not only require that you use two keys.

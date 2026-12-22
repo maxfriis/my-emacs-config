@@ -11,7 +11,7 @@
 ;; Peter Friis Jensen made it a mode and swapped some keybindings.
 
 ;; ============================================================================
-;;; Package meta data:
+;;; Meta data:
 ;; ============================================================================
 ;; Author: Toby Cubitt
 ;; Maintainer: Peter Friis Jensen <maxfriis@gmail.com>
@@ -40,7 +40,7 @@
 ;; ============================================================================
 (require 'evil)
 ;; ----------------------------------------------------------------------------
-;; Remember init defaults.
+;; Store init defaults.
 (defvar evil-emacs-cursor-model-move-cursor-back-init evil-move-cursor-back
   "For toggling `evil-move-cursor-back' with `evil-emacs-cursor-model-mode'.")
 (defvar evil-emacs-cursor-model-move-beyond-eol-init evil-move-beyond-eol
@@ -52,12 +52,13 @@
 ;; ============================================================================
 ;;; The minor mode
 ;; ============================================================================
+;;;###autoload
 (define-minor-mode evil-emacs-cursor-model-mode
-  "Mode for using Emacs' cursor model in `evil-mode's normal state.
-\nThe mode swap \"a\"/\"A\", \"o\"/\"O\" and \"p\"/\"P\" compared to Vim's normal state keys.
+  "Mode for using Emacs' cursor model in `evil-mode''s normal state.\n
+The mode swap \"a\"/\"A\", \"o\"/\"O\" and \"p\"/\"P\" compared to Vim's normal state keys.
 The idea is to avoid the <shift> layer when dealing with the current line.
-Layers can then be replaced with a motion with equivalent efficiency.
-\nEmbrace the mindset of Emacs' cursor model and motions among line nuggets.
+Layers can then be replaced with motions.\n
+Embrace the mindset of Emacs' cursor model and motions among line nuggets.
 Maybe fewer layers are better if you have an Emacs pinky?"
   :lighter nil
   :global t
@@ -70,11 +71,11 @@ Maybe fewer layers are better if you have an Emacs pinky?"
     ;; ----------------------------------------------------------------------------
     ;; Cursor related `evil-mode' settings.
     (setq
-     evil-move-cursor-back nil
+     evil-highlight-closing-paren-at-point-states nil
      evil-move-beyond-eol t
-     evil-highlight-closing-paren-at-point-states nil)
+     evil-move-cursor-back nil)
     ;; ----------------------------------------------------------------------------
-    ;; Rebinding relevant `evil-org-mode' commands.
+    ;; `evil-org-mode' override global bindings. This will fix it.
     (evil-define-minor-mode-key 'normal 'evil-org-mode
       "a"  #'evil-org-append-line
       "A"  nil
@@ -84,11 +85,11 @@ Maybe fewer layers are better if you have an Emacs pinky?"
     ;; ----------------------------------------------------------------------------
     ;; Back to user init defaults when `evil-emacs-cursor-model-mode' is disabled.
     (setq
-     evil-move-cursor-back evil-emacs-cursor-model-move-cursor-back-init
+     evil-highlight-closing-paren-at-point-states evil-emacs-cursor-model-highlight-closing-paren-at-point-states-init
      evil-move-beyond-eol evil-emacs-cursor-model-move-beyond-eol-init
-     evil-highlight-closing-paren-at-point-states evil-emacs-cursor-model-highlight-closing-paren-at-point-states-init)
+     evil-move-cursor-back evil-emacs-cursor-model-move-cursor-back-init)
     ;; ----------------------------------------------------------------------------
-    ;; `evil-org-mode' defaults.
+    ;; Restore `evil-org-mode' defaults.
     (evil-define-minor-mode-key 'normal 'evil-org-mode
       "a"  nil
       "A"  #'evil-org-append-line
@@ -158,7 +159,8 @@ Maybe fewer layers are better if you have an Emacs pinky?"
 ;; ----------------------------------------------------------------------------
 (add-to-list 'minor-mode-map-alist
              (cons 'evil-emacs-cursor-model-mode
-                   evil-emacs-cursor-model-mode-map) t)
+                   evil-emacs-cursor-model-mode-map) t) ; `t' to append.
+;; Not prepending to make other minor modes override bindings.
 
 ;; ============================================================================
 ;;; Evil commands implementing the cursor model
@@ -244,7 +246,8 @@ Movement is restricted to the current line unless `evil-cross-lines' is non-nil.
   (interactive "<c>")
   (evil-emacs-cursor-model-repeat-find-char (- (or count 1))))
 
-
+;; ----------------------------------------------------------------------------
+;;;; Internal functions
 (defun evil-emacs-cursor-model--forward-after-end (thing &optional count)
   "Move forward to end of THING.
 The motion is repeated COUNT times."
@@ -366,4 +369,5 @@ or somewhere after the cursor and jump to the corresponding one."
       (when (> (point) pos) (forward-char)))))
 
 (provide 'evil-emacs-cursor-model-mode)
+
 ;;; evil-emacs-cursor-model-mode.el ends here
