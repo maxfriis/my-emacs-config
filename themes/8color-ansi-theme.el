@@ -4,8 +4,8 @@
 ;;; Faces
 ;; ============================================================================
 ;; These ansi colors work in an 8 or 16 color terminal.  Error/warning/success
-;; have the traffic light colors red/yellow/green.  The low contrast blue on
-;; black is shadow/region/decorations to emphasize the buffer content.
+;; have the intuitive traffic light colors red/yellow/green.  The low contrast
+;; blue on black is shadow/region/decorations to emphasize the buffer content.
 ;; ----------------------------------------------------------------------------
 (deftheme 8color-ansi
   "8 \"#???\" color theme combining f and 0.\n
@@ -38,18 +38,18 @@
      ((,class (:foreground "#ff0"))))
    `(font-lock-function-name-face
      ((,class (:foreground "#0f0"))))
-   `(font-lock-variable-name-face
+   `(font-lock-comment-face
+     ((,class (:foreground "#0ff" :slant italic))))
+   `(font-lock-string-face
+     ((,class (:foreground "#0ff"))))
+   `(font-lock-builtin-face
      ((,class (:foreground "#f0f"))))
    `(font-lock-constant-face
      ((,class (:foreground "#f0f"))))
-   `(font-lock-builtin-face
-     ((,class (:foreground "#f0f"))))
    `(font-lock-type-face
      ((,class (:foreground "#f0f"))))
-   `(font-lock-string-face
-     ((,class (:foreground "#0ff"))))
-   `(font-lock-comment-face
-     ((,class (:foreground "#0ff" :slant italic))))
+   `(font-lock-variable-name-face
+     ((,class (:foreground "#f0f"))))
    `(font-lock-warning-face
      ((,class (:underline nil))))
    ;; ----------------------------------------------------------------------------
@@ -87,7 +87,7 @@
    `(mode-line-highlight
      ((,class (:box (:line-width 1 :color "#0ff" :style released-button)))))
    `(tab-bar
-     ((,class (:foreground "#00f" :background "#000" :weight bold :box nil :height .8))))
+     ((,class (:foreground "#00f" :background "#000" :box nil :weight bold :height .8))))
    `(tab-bar-tab
      ((,class (:foreground "#000" :background "#00f" :box t))))
    `(tab-bar-tab-inactive
