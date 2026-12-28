@@ -9,10 +9,9 @@
 (deftheme 8color-brown
   "8 #??? colors: combining f(15), b, 7 and 3 plus some dusty brownish colors.\n
 | #210 | background      | #dcb | default text    |
-| #f7b | error/todo      | #432 | shadow/region   |
+| #f7b | error/todo      | #7fb | builtin/link    |
 | #fb3 | warning/heading | #3bf | comment/tag     |
-| #7f3 | success/done    | #3f7 | builtin/link    |\n
-I use 4 color magnitutes to make green colors darker."
+| #7f3 | success/done    | #432 | shadow/region   |"
   :background-mode 'dark
   :kind 'color-scheme
   :family '8color)
@@ -25,7 +24,7 @@ I use 4 color magnitutes to make green colors darker."
    `(default
      ((,class (:foreground "#dcb" :background "#210"))))
    `(error
-     ((,class (:background "#f7b"))))
+     ((,class (:foreground "#210" :background "#f7b"))))
    `(warning
      ((,class (:foreground "#fb3"))))
    `(success
@@ -37,21 +36,21 @@ I use 4 color magnitutes to make green colors darker."
    `(font-lock-string-face
      ((,class (:foreground "#3bf"))))
    `(font-lock-builtin-face
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(font-lock-type-face
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(font-lock-constant-face
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(font-lock-variable-name-face
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(font-lock-function-name-face
      ((,class (:foreground "#7f3"))))
    `(font-lock-keyword-face
      ((,class (:foreground "#fb3"))))
    `(font-lock-number-face
      ((,class (:foreground "#f7b"))))
-   `(font-lock-warning-face
-     ((,class (:underline nil))))
+   ;; `(font-lock-warning-face
+   ;;   ((,class (:underline nil))))
    ;; ----------------------------------------------------------------------------
    ;; Decorations.
    `(vertical-border
@@ -138,23 +137,23 @@ I use 4 color magnitutes to make green colors darker."
    `(org-formula
      ((,class (:foreground "#3bf" :height .8))))
    `(org-code
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(org-verbatim
-     ((,class (:foreground "#3f7" :box (:line-width 1 :color "#3bf" :style released-button)))))
+     ((,class (:foreground "#7fb" :box (:line-width 1 :color "#3bf" :style released-button)))))
    `(org-drawer
-     ((,class (:foreground "#3f7" :height .8))))
+     ((,class (:foreground "#7fb" :height .8))))
    `(org-priority
-     ((,class (:foreground "#3f7" :height .8))))
+     ((,class (:foreground "#7fb" :height .8))))
    `(org-footnote
-     ((,class (:foreground "#3f7" :underline nil :height .8))))
+     ((,class (:foreground "#7fb" :underline nil :height .8))))
    `(org-date
-     ((,class (:foreground "#3f7" :underline nil :height .8))))
+     ((,class (:foreground "#7fb" :underline nil :height .8))))
    `(org-link
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(org-block-begin-line
-     ((,class (:foreground "#3f7" :height .8))))
+     ((,class (:foreground "#7fb" :height .8))))
    `(org-block-end-line
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(org-block
      ((,class (:foreground "#dcb"))))
    ;; ----------------------------------------------------------------------------
@@ -192,7 +191,7 @@ I use 4 color magnitutes to make green colors darker."
    `(org-agenda-date-weekend
      ((,class (:foreground "#3bf" :background "#210" :box nil :weight normal :underline nil))))
    `(org-agenda-date-today
-     ((,class (:foreground "#3f7" :background "#210" :box nil :weight normal :underline nil :slant normal :inverse-video nil))))
+     ((,class (:foreground "#7fb" :background "#210" :box nil :weight normal :underline nil :slant normal :inverse-video nil))))
    `(org-upcoming-distant-deadline
      ((,class (:foreground "#7f3"))))
    `(org-upcoming-deadline
@@ -208,19 +207,19 @@ I use 4 color magnitutes to make green colors darker."
    ;; ----------------------------------------------------------------------------
    ;; Habit.
    `(org-habit-clear-face
-     ((,class (:foreground "#3bf" :background "#432" :weight bold))))
+     ((,class (:foreground "#dcb" :background "#432" :weight bold))))
    `(org-habit-clear-future-face
      ((,class (:background "#432"))))
    `(org-habit-overdue-face
-     ((,class (:foreground "#3bf" :background "#f7b" :weight bold))))
+     ((,class (:foreground "#432" :background "#f7b" :weight bold))))
    `(org-habit-overdue-future-face
-     ((,class (:background "#3f7"))))
+     ((,class (:background "#7fb"))))
    `(org-habit-alert-face
-     ((,class (:foreground "#3bf" :background "#fb3" :weight bold))))
+     ((,class (:foreground "#432" :background "#fb3" :weight bold))))
    `(org-habit-alert-future-face
      ((,class (:background "#fb3"))))
    `(org-habit-ready-face
-     ((,class (:foreground "#3bf" :background "#7f3" :weight bold))))
+     ((,class (:foreground "#432" :background "#7f3" :weight bold))))
    `(org-habit-ready-future-face
      ((,class (:background "#7f3"))))
 
@@ -254,13 +253,13 @@ I use 4 color magnitutes to make green colors darker."
    `(show-paren-match
      ((,class (:foreground "#dcb" :background "#432" :weight bold))))
    `(rainbow-delimiters-base-error-face
-     ((,class (:foreground "#dcb" :background "#f7b" :weight bold))))
+     ((,class (:foreground "#210" :background "#f7b" :weight bold))))
    `(rainbow-delimiters-depth-1-face
      ((,class (:foreground "#7f3"))))
    `(rainbow-delimiters-depth-2-face
      ((,class (:foreground "#fb3"))))
    `(rainbow-delimiters-depth-3-face
-     ((,class (:foreground "#3f7"))))
+     ((,class (:foreground "#7fb"))))
    `(tab-line
      ((,class (:foreground "#432" :background "#210" :overline t :box nil))))
    `(tab-line-tab ;; active tab in another frame
